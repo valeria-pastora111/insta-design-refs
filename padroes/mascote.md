@@ -10,7 +10,7 @@ Um mascote deixa as artes vivas sem depender de foto de pessoa, e com o tempo vi
 
 ## Como criar
 
-1. Proponha 3 conceitos para o João, cada um em 2 linhas: o que é o personagem, personalidade e por que combina com a marca. Exemplo para um software de sellers: um robô de estoque simpático, uma caixa de encomenda com rosto, um vendedor jovem em estilo anime 3D.
+1. Proponha 3 conceitos para o usuário, cada um em 2 linhas: o que é o personagem, personalidade e por que combina com a marca. Exemplo para um software de sellers: um robô de estoque simpático, uma caixa de encomenda com rosto, um vendedor jovem em estilo anime 3D.
 2. Depois que ele escolher, gere no Gemini uma **folha do personagem**: fundo branco liso, mesmo personagem em 4 vistas (frente, perfil, costas, três quartos) e 4 expressões (feliz, preocupado, surpreso, apontando). Use as cores da marca na roupa ou no corpo.
 3. Salve a folha em `~/Desktop/<marca>/mascote/folha-personagem.png` e descreva o personagem em `marca.md` (nome, aparência, cores, personalidade, o que ele nunca faz).
 4. Gere também 5 a 8 poses soltas com fundo transparente ou liso para usar nos slides (apontando, segurando celular, comemorando, preocupado, pensando).
