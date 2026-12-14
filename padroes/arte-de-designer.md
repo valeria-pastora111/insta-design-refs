@@ -2,15 +2,13 @@
 
 A régua é a V4: o post tem que dar vontade de parar e ler. Arte com uma frase gigante e fundo vazio parece bonita no Gemini, mas no feed ninguém para. Toda arte precisa de **texto que ensina alguma coisa + um elemento humano + prova visual**.
 
-## O que aprendemos com o primeiro teste (Hatu, 14/12/2026)
+## Erro que não pode repetir
 
-Fizemos 3 estáticos com só um título gigante ("MAS SOBRA?") e um card de enfeite com linhas cinzas. Ficou vazio:
-- o título sozinho não dizia sobre o que era o post
-- o card e o celular eram de mentira, sem número e sem tela real
-- metade da arte era fundo escuro sem nada
-- o til do "NÃO" encostou na linha de cima
-
-Não repetir isso.
+Arte com só um título gigante ("MAS SOBRA?") e um card de enfeite com linhas cinzas fica vazia:
+- o título sozinho não diz sobre o que é o post
+- card e celular de mentira, sem número e sem tela real, não provam nada
+- metade da arte com fundo escuro sem nada
+- acento (til, agudo) encostando na linha de cima
 
 ## Anatomia de um slide no estilo V4
 
@@ -41,7 +39,7 @@ Não repetir isso.
 - Celular em 3D mostrando o app ou um dashboard com números legíveis
 - Notebook com painel, gráfico ou planilha (bom para "antes e depois")
 - Notificação de venda ou alerta flutuando fora da tela ("Venda aprovada R$ 289,90")
-- Print real do produto sempre que o João mandar (fica em `~/Desktop/<marca>/referencias/`)
+- Print real do produto sempre que o usuário mandar (fica em `~/Desktop/<marca>/referencias/`)
 
 **Prova**
 - Número gigante com legenda pequena ("**2 bilhões** de visualizações em 7 dias")
