@@ -10,3 +10,6 @@
 ## Perfis que seguem esse padrão
 - [[v4company]]: pessoas recortadas, jaqueta da marca, prints de notícia, mapas, pirâmide de logos, anotação à mão
 - [[skalepay]]: mockups com dashboard, cards de notificação flutuando, vidro 3D verde, brilho difuso, labels mono
+
+## Para montar a arte
+A lista completa de elementos, a anatomia de cada slide e o modelo de prompt para o Gemini estão em [[arte-de-designer]]. Para personagem próprio da marca, veja [[mascote]].
