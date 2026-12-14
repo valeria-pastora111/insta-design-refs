@@ -91,12 +91,21 @@ Mostre o roteiro ao usuário e só gere as artes depois do ok (ou se ele já tiv
 
 ## 5. Gerar as artes no Gemini
 
-1. Abra o Gemini (gemini.google.com) no Chrome do usuário, numa conversa nova com o nome do post.
-2. A primeira mensagem define o estilo fixo do carrossel (formato, paleta, fontes, logo, mascote) e pede **só o slide 1**. O Gemini gera uma imagem por vez.
-3. Peça os próximos slides um por mensagem, na mesma conversa, repetindo "mesmo estilo do slide anterior". Isso mantém tudo consistente.
-4. Se a marca tem mascote, anexe a folha do personagem (`mascote/`) na primeira mensagem e peça para manter o personagem idêntico.
-5. Confira cada imagem antes de baixar: ortografia, acento (til e agudo colam em outras linhas com frequência), texto cortado, logo no lugar, mão ou rosto deformado. Se errar, peça para corrigir só aquele ponto.
-6. Baixe cada slide e mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... Salve junto um `copy.md` com roteiro e legenda.
+Carrossel é gerado **todo no Gemini e de uma vez só**. O Gemini consegue gerar até 10 imagens numa mensagem quando a gente avisa que é um carrossel. Seu trabalho é descrever cada imagem com muito detalhe e conferir o resultado.
+
+1. Abra o Gemini (gemini.google.com) no Chrome do usuário, numa conversa nova.
+2. Mande **uma mensagem só** pedindo o carrossel inteiro. Use o modelo de `padroes/arte-de-designer.md`. A mensagem tem que ter:
+   - a frase "Gere as [N] imagens de uma vez, uma para cada slide de um carrossel de Instagram"
+   - o estilo fixo que vale para todas (formato 4:5, paleta em HEX, fontes, logo, posição do logo, barra do rodapé, mascote)
+   - um bloco por slide, numerado, com a função do slide, cada texto exato entre aspas e onde ele fica, a pessoa ou o mascote (pose, expressão, posição), a tela ou o objeto, o fundo e os toques de designer (seta, marca-texto, selo, número grande)
+   - o pedido para escrever todos os textos exatamente como estão, com acentos corretos
+3. Se a marca tem mascote, anexe a folha do personagem (`mascote/`) nessa mesma mensagem e peça para mantê-lo idêntico em todos os slides. Anexe também o logo e, em post de notícia, o print da manchete.
+4. Quando as imagens chegarem, confira **uma por uma** contra o roteiro. Veja se tem todas as imagens e na ordem certa, ortografia, acento (til e agudo colam em outras linhas com frequência), texto cortado ou trocado entre slides, logo no lugar, estilo igual entre os slides, mão ou rosto deformado e mascote diferente da folha.
+5. Se algum slide veio errado, peça na mesma conversa para refazer **só aquele slide**, dizendo o número dele, o que está errado e "mantendo o mesmo estilo dos outros". Não gere o carrossel inteiro de novo por causa de um slide.
+6. Se o Gemini entregar menos imagens do que pediu, peça as que faltaram pelo número, na mesma conversa.
+7. Baixe todas e mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... na ordem do roteiro. Salve junto um `copy.md` com roteiro, legenda, o prompt usado e, se for notícia, o link da matéria.
+
+Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
 
 ## 6. Depois de criar
 
