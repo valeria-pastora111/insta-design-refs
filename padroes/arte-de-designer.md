@@ -75,39 +75,56 @@ Arte com só um título gigante ("MAS SOBRA?") e um card de enfeite com linhas c
 
 ## Modelo de prompt para o Gemini
 
-Primeira mensagem do carrossel (fixa o estilo e pede só o slide 1):
+O carrossel inteiro vai numa mensagem só. O Gemini gera até 10 imagens de uma vez quando a gente avisa que é um carrossel. Quanto mais detalhada a descrição de cada slide, menos retrabalho.
 
 ```
-Vou criar um carrossel de Instagram com [N] slides para a marca [MARCA]. Todos os slides seguem este estilo fixo:
-formato 4:5 vertical (1080x1350), estética de agência de marketing profissional, parecido com posts da V4 Company: muita informação bem organizada, foto e texto se sobrepondo, nada de fundo vazio.
-Paleta: fundo [HEX], destaque [HEX], texto [HEX].
-Fontes: título em sans condensada extra bold caixa alta (tipo Anton ou Bebas Neue), texto de apoio em sans bold e regular (tipo Inter ou Montserrat).
-Logo [descrever ou "a imagem anexa"] no canto superior esquerdo de todo slide.
-Rodapé com uma barra arredondada na cor de destaque e uma pergunta em branco com uma seta →.
-[Se tiver mascote: o personagem da imagem anexa aparece em todos os slides, sempre idêntico.]
+Gere as [N] imagens de uma vez, uma para cada slide de um carrossel de Instagram da marca [MARCA]. As [N] imagens precisam parecer da mesma série, feitas pelo mesmo designer.
 
-Gere agora só o SLIDE 1 (capa):
-- frase pequena em cima: "[texto]"
-- palavra gigante numa faixa [cor]: "[texto]"
-- complemento embaixo: "[texto]"
-- [pessoa / mascote] [pose e expressão] na metade de baixo, recortado com luz de estúdio
-- [objeto ou tela] ao lado
-- fundo: [cena ou textura]
-Escreva todos os textos exatamente como estão, com acentos corretos.
+ESTILO FIXO (vale para todos os slides)
+- Formato 4:5 vertical (1080x1350)
+- Estética de agência de marketing profissional, parecida com posts da V4 Company: muita informação bem organizada, foto e texto se sobrepondo, nada de fundo vazio
+- Paleta: fundo [HEX], destaque [HEX], texto [HEX]
+- Título em sans condensada extra bold caixa alta (tipo Anton ou Bebas Neue). Texto de apoio em sans bold e regular (tipo Inter ou Montserrat)
+- Logo [da imagem anexa / descrição] no canto superior esquerdo de todo slide, sempre do mesmo tamanho
+- Rodapé de todo slide, menos o último: barra arredondada na cor de destaque com uma pergunta em branco e uma seta →
+- Indicador de slide no canto superior direito: "1/[N]", "2/[N]"...
+- [Se tiver mascote: o personagem da imagem anexa aparece nos slides indicados, sempre idêntico, mesmas cores e proporções]
+- Escreva todos os textos exatamente como estão entre aspas, com acentos corretos, sem inventar texto a mais
+
+SLIDE 1 (capa)
+- Frase pequena em cima: "[texto]"
+- Palavra gigante numa faixa [cor]: "[texto]"
+- Complemento embaixo: "[texto]"
+- [Pessoa ou mascote]: [quem, pose, expressão], na metade de baixo, recortado com luz de estúdio, passando na frente de parte do título
+- [Objeto ou tela]: [o que, onde, o que aparece na tela]
+- Fundo: [cena ou textura]
+- Barra do rodapé: "[pergunta] →"
+
+SLIDE 2 ([função])
+- Título: "[texto]"
+- Apoio: "[texto]" com "[trecho]" em negrito na cor de destaque
+- Visual: [elemento 1, posição], [elemento 2, posição]
+- Toque de designer: [seta à mão apontando para..., marca-texto em..., selo "..."]
+- Barra do rodapé: "[pergunta] →"
+
+[... um bloco igual para cada slide ...]
+
+SLIDE [N] (CTA)
+- Logo grande no centro
+- Chamada: "[texto]"
+- [Pessoa ou mascote] [pose]
+- Sem barra de rodapé
 ```
 
-Mensagens seguintes:
+Para corrigir um slide só, na mesma conversa:
 
 ```
-Perfeito. Agora o SLIDE [n] com exatamente o mesmo estilo, logo e rodapé:
-- título: "[texto]"
-- apoio: "[texto, com **negrito** onde precisa]"
-- visual: [elemento 1], [elemento 2]
-- barra do rodapé: "[pergunta] →"
+O slide [n] saiu com [problema]. Refaça só o slide [n], mantendo exatamente o mesmo estilo dos outros, com: [o que precisa mudar].
 ```
 
 ## Checklist antes de baixar
 
+- [ ] Vieram todas as imagens, na ordem do roteiro?
 - [ ] Dá para entender o assunto só pela capa?
 - [ ] Tem humano (pessoa, mascote ou ilustração) ou tela com informação real?
 - [ ] Tem pelo menos um número, print ou prova?
