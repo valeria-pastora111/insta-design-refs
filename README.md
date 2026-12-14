@@ -36,6 +36,16 @@ Para não precisar do `--chrome` toda vez, digite `/chrome` dentro do Claude Cod
 
 Digite `/insta-design-refs`. Ele vai perguntar qual é o @ do Instagram da sua marca e seguir o fluxo a partir daí. Ele também entra sozinho quando você pede algo como "cria um carrossel para a minha marca".
 
+**Para o Claude falar sempre em português**
+
+O agente já pede para responder em português do Brasil. Para garantir isso em toda conversa do Claude Code, mesmo antes de chamar o agente, rode uma vez:
+
+```bash
+mkdir -p ~/.claude && echo "Responda sempre em português do Brasil." >> ~/.claude/CLAUDE.md
+```
+
+O arquivo `~/.claude/CLAUDE.md` vale para todas as pastas em que você abrir o Claude Code.
+
 **Para atualizar**
 
 ```bash
@@ -44,6 +54,7 @@ cd ~/.claude/skills/insta-design-refs && git pull
 
 **Se der problema**
 - "Browser extension is not connected": confira se a extensão está logada na mesma conta do Claude Code e rode `/chrome` para reconectar
+- O Claude respondeu em inglês: rode o comando da seção "Para o Claude falar sempre em português" e abra o Claude Code de novo
 - O Mac pede permissão para acessar a Mesa: aceite, é onde fica a pasta da marca
 - [Guia oficial do Chrome no Claude Code](https://code.claude.com/docs/en/chrome) e [guia de skills](https://code.claude.com/docs/en/skills)
 
