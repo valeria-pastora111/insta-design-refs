@@ -3,7 +3,7 @@
 - **Link**: https://instagram.com/perfil
 - **Nicho**:
 - **Adicionado em**:
-- **Por que o João curte**:
+- **Por que vale como referência**:
 
 ## Cores
 | Uso | HEX | Observação |
