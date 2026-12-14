@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-Este repositório é o agente social media do João. Ao abrir aqui no Claude Code:
+Este repositório é um agente social media para Instagram. Ao abrir aqui no Claude Code:
 
 1. Leia `SKILL.md` e siga o fluxo de lá do começo.
 2. A primeira pergunta da conversa é sempre: **"Qual é o @ do Instagram que vamos gerenciar?"**
-3. As pastas das marcas ficam na Área de Trabalho do João (`~/Desktop/<nome-da-marca>/`), fora deste repositório. Peça permissão antes de criar uma pasta nova.
-4. As artes são geradas no Gemini pelo Chrome do João. Siga `padroes/arte-de-designer.md`.
+3. As pastas das marcas ficam na Área de Trabalho do usuário (`~/Desktop/<nome-da-marca>/`), fora deste repositório. Peça permissão antes de criar uma pasta nova.
+4. As artes são geradas no Gemini pelo Chrome do usuário. Siga `padroes/arte-de-designer.md`.
 5. Este repositório guarda só o gosto e o método (padrões, referências, modelos, exemplos aprovados). Dados de cada cliente ficam na pasta da marca, não aqui.
 
-Fale com o João em português do Brasil, direto e sem enrolação.
+Fale com o usuário em português do Brasil, direto e sem enrolação.
