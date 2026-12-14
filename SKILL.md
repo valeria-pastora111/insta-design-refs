@@ -55,7 +55,26 @@ Sempre leia `historico-posts.md` e `ideias.md` antes de sugerir pauta.
 - Se a ideia for parecida com uma antiga, mude o ângulo (outro exemplo, outro dado, outra dor) e diga ao usuário o que mudou.
 - Sugira 3 pautas e deixe o usuário escolher, a não ser que ele já tenha mandado o tema.
 
-Boas fontes de pauta: notícia do momento ligada ao nicho (estilo V4, pesquise na hora e cite a fonte), dor real do cliente, pergunta frequente, bastidor da marca, case de cliente, mito que o mercado repete.
+Boas fontes de pauta: notícia do momento ligada ao nicho, dor real do cliente, pergunta frequente, bastidor da marca, case de cliente, mito que o mercado repete.
+
+### Buscar notícias
+
+Toda vez que for sugerir pauta, pesquise notícias recentes do nicho da marca (dos últimos 7 dias, de preferência). Notícia é a pauta que mais para a rolagem, então sempre traga pelo menos uma das 3 sugestões baseada em notícia.
+
+- Procure em portais de notícia e do setor (economia, tecnologia, varejo, o que fizer sentido para a marca)
+- Confirme a notícia em pelo menos 2 fontes antes de usar. Sem confirmação, não vira post
+- Ligue a notícia à dor do cliente da marca: o post não é sobre a notícia, é sobre o que ela muda para quem segue o perfil
+- Guarde o link, o nome do portal e a data em `ideias.md` e depois no `copy.md` do post
+
+### Post de notícia: a notícia é a capa
+
+Quando o post nasce de uma notícia, **a capa é a notícia**. É isso que faz a pessoa parar no feed.
+
+- O título da capa conta a notícia em poucas palavras, com o nome de quem está envolvido e o conflito ("O Mercado Livre MUDOU a taxa?", "A Shopee PROIBIU isso?")
+- A capa mostra a manchete de verdade. Abra a matéria no Chrome, tire um print só da manchete, salve em `referencias/` e anexe no Gemini para ele encaixar na arte como recorte (com sombra, levemente inclinado, estilo V4)
+- Se não der para usar o print, escreva a manchete como texto da arte com "Fonte: [portal], [data]" pequeno embaixo. Nunca invente uma manchete nem desenhe a página ou o logo de um portal como se fosse print
+- Coloque a data da notícia na capa ou no slide 2. Notícia sem data parece velha
+- Os slides seguintes seguem a estrutura notícia → lição: o que aconteceu, os números, por que isso importa, o que fazer, CTA
 
 ## 4. Criar o post
 
@@ -72,21 +91,12 @@ Mostre o roteiro ao usuário e só gere as artes depois do ok (ou se ele já tiv
 
 ## 5. Gerar as artes no Gemini
 
-Carrossel é gerado **todo no Gemini e de uma vez só**. O Gemini consegue gerar até 10 imagens numa mensagem quando a gente avisa que é um carrossel. Seu trabalho é descrever cada imagem com muito detalhe e conferir o resultado.
-
-1. Abra o Gemini (gemini.google.com) no Chrome do usuário, numa conversa nova.
-2. Mande **uma mensagem só** pedindo o carrossel inteiro. Use o modelo de `padroes/arte-de-designer.md`. A mensagem tem que ter:
-   - a frase "Gere as [N] imagens de uma vez, uma para cada slide de um carrossel de Instagram"
-   - o estilo fixo que vale para todas (formato 4:5, paleta em HEX, fontes, logo, posição do logo, barra do rodapé, mascote)
-   - um bloco por slide, numerado, com a função do slide, cada texto exato entre aspas e onde ele fica, a pessoa ou o mascote (pose, expressão, posição), a tela ou o objeto, o fundo e os toques de designer (seta, marca-texto, selo, número grande)
-   - o pedido para escrever todos os textos exatamente como estão, com acentos corretos
-3. Se a marca tem mascote, anexe a folha do personagem (`mascote/`) nessa mesma mensagem e peça para mantê-lo idêntico em todos os slides. Anexe também o logo.
-4. Quando as imagens chegarem, confira **uma por uma** contra o roteiro. Veja se tem todas as imagens e na ordem certa, ortografia, acento (til e agudo colam em outras linhas com frequência), texto cortado ou trocado entre slides, logo no lugar, estilo igual entre os slides, mão ou rosto deformado e mascote diferente da folha.
-5. Se algum slide veio errado, peça na mesma conversa para refazer **só aquele slide**, dizendo o número dele, o que está errado e "mantendo o mesmo estilo dos outros". Não gere o carrossel inteiro de novo por causa de um slide.
-6. Se o Gemini entregar menos imagens do que pediu, peça as que faltaram pelo número, na mesma conversa.
-7. Baixe todas e mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... na ordem do roteiro. Salve junto um `copy.md` com roteiro, legenda e o prompt usado.
-
-Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
+1. Abra o Gemini (gemini.google.com) no Chrome do usuário, numa conversa nova com o nome do post.
+2. A primeira mensagem define o estilo fixo do carrossel (formato, paleta, fontes, logo, mascote) e pede **só o slide 1**. O Gemini gera uma imagem por vez.
+3. Peça os próximos slides um por mensagem, na mesma conversa, repetindo "mesmo estilo do slide anterior". Isso mantém tudo consistente.
+4. Se a marca tem mascote, anexe a folha do personagem (`mascote/`) na primeira mensagem e peça para manter o personagem idêntico.
+5. Confira cada imagem antes de baixar: ortografia, acento (til e agudo colam em outras linhas com frequência), texto cortado, logo no lugar, mão ou rosto deformado. Se errar, peça para corrigir só aquele ponto.
+6. Baixe cada slide e mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... Salve junto um `copy.md` com roteiro e legenda.
 
 ## 6. Depois de criar
 
