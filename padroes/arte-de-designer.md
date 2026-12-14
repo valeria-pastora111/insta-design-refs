@@ -1,0 +1,119 @@
+# Arte de designer
+
+A régua é a V4: o post tem que dar vontade de parar e ler. Arte com uma frase gigante e fundo vazio parece bonita no Gemini, mas no feed ninguém para. Toda arte precisa de **texto que ensina alguma coisa + um elemento humano + prova visual**.
+
+## O que aprendemos com o primeiro teste (Hatu, 14/12/2026)
+
+Fizemos 3 estáticos com só um título gigante ("MAS SOBRA?") e um card de enfeite com linhas cinzas. Ficou vazio:
+- o título sozinho não dizia sobre o que era o post
+- o card e o celular eram de mentira, sem número e sem tela real
+- metade da arte era fundo escuro sem nada
+- o til do "NÃO" encostou na linha de cima
+
+Não repetir isso.
+
+## Anatomia de um slide no estilo V4
+
+1. **Logo** no canto superior esquerdo, sempre no mesmo lugar
+2. **Título** de 1 a 2 linhas que conta a ideia sozinho, com sujeito e conflito ("A Cimed perdeu o Toguro?", não "Perdeu?")
+3. **Texto de apoio** de 2 a 4 frases curtas, com 1 ou 2 trechos em **negrito** ou com marca-texto na cor de destaque
+4. **Elemento humano** ocupando 30% a 50% da arte (pessoa, mascote ou ilustração)
+5. **Prova visual**: número grande, print de tela, manchete, gráfico, notificação
+6. **Barra de próximo slide** no rodapé, na cor de destaque, com uma pergunta que puxa o arraste ("Mas por que isso acontece? →")
+7. **Indicador** de slide ("01 ↓" ou "3/8")
+
+## Capa
+
+- Título forte em 3 camadas: frase pequena em cima, **palavra gigante** no meio, complemento embaixo ("A CIMED / **PERDEU** / o Toguro?")
+- Uma faixa de cor atrás da palavra gigante (retângulo arredondado vermelho na V4)
+- Pessoa ou mascote olhando para a câmera ou apontando para o título, recortado e com luz de estúdio
+- Objeto que contextualiza o tema (produto, celular com a tela, caixa de encomenda, nota fiscal)
+- Fundo com textura ou cena, nunca chapado vazio
+
+## Biblioteca de elementos (use 2 ou 3 por slide)
+
+**Humanos**
+- Pessoa fictícia que parece o cliente da marca (seller no estoque, dono de loja, profissional no escritório), com expressão clara (preocupado, surpreso, confiante)
+- Mascote da marca em pose que combina com o slide (veja `mascote.md`)
+- Ilustração ou estilo anime/3D cartoon quando o tema pedir algo mais leve
+
+**Telas**
+- Celular em 3D mostrando o app ou um dashboard com números legíveis
+- Notebook com painel, gráfico ou planilha (bom para "antes e depois")
+- Notificação de venda ou alerta flutuando fora da tela ("Venda aprovada R$ 289,90")
+- Print real do produto sempre que o João mandar (fica em `~/Desktop/<marca>/referencias/`)
+
+**Prova**
+- Número gigante com legenda pequena ("**2 bilhões** de visualizações em 7 dias")
+- Manchete de portal recortada (só com notícia real e pesquisada)
+- Gráfico simples de linha ou barra com 1 destaque
+- Selo, carimbo ou etiqueta ("PREJUÍZO", "ERRO COMUM", "NOVO")
+
+**Toques de designer**
+- Seta e círculo desenhados à mão apontando para o detalhe importante
+- Marca-texto atrás de uma palavra
+- Cards com sombra para listas, com ícone à esquerda
+- Palavra riscada para mostrar o errado ("~~publi~~ cargo")
+- Sobreposição: pessoa ou objeto passando na frente do título, criando profundidade
+- Brilho, sombra e luz de recorte para dar volume
+
+## Densidade
+
+- Nenhum slide com menos de 3 elementos (título, apoio, visual)
+- Fundo vazio no máximo em 20% da arte
+- Texto pode ser maior do que parece certo: no celular tudo encolhe
+- Uma cor de destaque só, usada em faixa, marca-texto, barra de rodapé e número
+
+## Estrutura de carrossel que funciona
+
+1. **Capa**: título em 3 camadas + humano + objeto
+2. **O que aconteceu / a dor**: título + 3 frases + print ou cena
+3. **O número**: dado grande + contexto
+4. **Por que acontece**: explicação simples + tela ou ilustração
+5. **O erro comum**: selo "ERRO" + exemplo
+6. **O que fazer**: 3 passos em cards numerados
+7. **Lição / virada**: frase forte + humano
+8. **CTA**: marca, logo grande, chamada clara ("Comente MARGEM", "Link na bio")
+
+## Modelo de prompt para o Gemini
+
+Primeira mensagem do carrossel (fixa o estilo e pede só o slide 1):
+
+```
+Vou criar um carrossel de Instagram com [N] slides para a marca [MARCA]. Todos os slides seguem este estilo fixo:
+formato 4:5 vertical (1080x1350), estética de agência de marketing profissional, parecido com posts da V4 Company: muita informação bem organizada, foto e texto se sobrepondo, nada de fundo vazio.
+Paleta: fundo [HEX], destaque [HEX], texto [HEX].
+Fontes: título em sans condensada extra bold caixa alta (tipo Anton ou Bebas Neue), texto de apoio em sans bold e regular (tipo Inter ou Montserrat).
+Logo [descrever ou "a imagem anexa"] no canto superior esquerdo de todo slide.
+Rodapé com uma barra arredondada na cor de destaque e uma pergunta em branco com uma seta →.
+[Se tiver mascote: o personagem da imagem anexa aparece em todos os slides, sempre idêntico.]
+
+Gere agora só o SLIDE 1 (capa):
+- frase pequena em cima: "[texto]"
+- palavra gigante numa faixa [cor]: "[texto]"
+- complemento embaixo: "[texto]"
+- [pessoa / mascote] [pose e expressão] na metade de baixo, recortado com luz de estúdio
+- [objeto ou tela] ao lado
+- fundo: [cena ou textura]
+Escreva todos os textos exatamente como estão, com acentos corretos.
+```
+
+Mensagens seguintes:
+
+```
+Perfeito. Agora o SLIDE [n] com exatamente o mesmo estilo, logo e rodapé:
+- título: "[texto]"
+- apoio: "[texto, com **negrito** onde precisa]"
+- visual: [elemento 1], [elemento 2]
+- barra do rodapé: "[pergunta] →"
+```
+
+## Checklist antes de baixar
+
+- [ ] Dá para entender o assunto só pela capa?
+- [ ] Tem humano (pessoa, mascote ou ilustração) ou tela com informação real?
+- [ ] Tem pelo menos um número, print ou prova?
+- [ ] Texto sem erro de ortografia e acento no lugar certo?
+- [ ] Logo no mesmo lugar em todos os slides?
+- [ ] Barra de próximo slide em todos, menos no último?
+- [ ] Parece um post de agência ou parece um template?
