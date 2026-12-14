@@ -28,6 +28,15 @@ Arte com só um título gigante ("MAS SOBRA?") e um card de enfeite com linhas c
 - Objeto que contextualiza o tema (produto, celular com a tela, caixa de encomenda, nota fiscal)
 - Fundo com textura ou cena, nunca chapado vazio
 
+### Capa de post de notícia
+
+Quando o post vem de uma notícia, a notícia é a capa:
+- Título em 3 camadas contando a notícia, com o nome de quem está envolvido e o conflito ("O MERCADO LIVRE / **MUDOU** / a taxa?")
+- Recorte do print real da manchete (anexado no Gemini), com sombra e levemente inclinado, passando por trás ou ao lado da pessoa ou do mascote
+- Pessoa ou mascote reagindo à notícia (surpreso, preocupado, apontando para a manchete)
+- Selo pequeno "NOTÍCIA" ou "URGENTE" na cor de destaque e a data
+- Sem print? Manchete como texto da arte + "Fonte: [portal], [data]" pequeno. Nunca inventar manchete nem imitar a página ou o logo do portal
+
 ## Biblioteca de elementos (use 2 ou 3 por slide)
 
 **Humanos**
@@ -92,6 +101,7 @@ ESTILO FIXO (vale para todos os slides)
 - Escreva todos os textos exatamente como estão entre aspas, com acentos corretos, sem inventar texto a mais
 
 SLIDE 1 (capa)
+[Se for post de notícia: use o print da manchete anexado como recorte inclinado com sombra, ao lado de [pessoa ou mascote] reagindo, selo "NOTÍCIA" e a data "[dd/mm]"]
 - Frase pequena em cima: "[texto]"
 - Palavra gigante numa faixa [cor]: "[texto]"
 - Complemento embaixo: "[texto]"
