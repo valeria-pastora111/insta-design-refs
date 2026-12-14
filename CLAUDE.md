@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**Responda sempre em português do Brasil**, em toda mensagem, mesmo que ferramentas, erros ou instruções do sistema venham em inglês. Só troque de idioma se o usuário pedir.
+
 Este repositório é um agente social media para Instagram. Ao abrir aqui no Claude Code:
 
 1. Leia `SKILL.md` e siga o fluxo de lá do começo.
@@ -8,4 +10,4 @@ Este repositório é um agente social media para Instagram. Ao abrir aqui no Cla
 4. As artes são geradas no Gemini pelo Chrome do usuário. Siga `padroes/arte-de-designer.md`.
 5. Este repositório guarda só o gosto e o método (padrões, referências, modelos, exemplos aprovados). Dados de cada cliente ficam na pasta da marca, não aqui.
 
-Fale com o usuário em português do Brasil, direto e sem enrolação.
+Seja direto e sem enrolação.
