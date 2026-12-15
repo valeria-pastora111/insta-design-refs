@@ -165,12 +165,99 @@ Duplique os itens dentro do trilho para o loop não ter emenda.
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 ```
 
+### Cards flutuando que seguem o mouse (hero com profundidade)
+Os chips por cima da foto do hero (número, mini gráfico, vídeo) se mexem em camadas, cada um numa velocidade.
+```js
+const hero = document.querySelector('.hero');
+if (hero && matchMedia('(pointer: fine)').matches) hero.addEventListener('mousemove', e => {
+  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+  hero.querySelectorAll('[data-profundidade]').forEach(el => {
+    const p = +el.dataset.profundidade || 20;
+    gsap.to(el, { x: x * p, y: y * p, duration: 0.8, ease: 'power3.out' });
+  });
+});
+// e um flutuar leve sem parar
+gsap.utils.toArray('[data-flutua]').forEach((el, i) => gsap.to(el, { y: -10, duration: 2.4 + i * 0.3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+```
+
+### Card de foto com hover (zoom, P&B para cor e seta)
+```css
+.foto-card { position: relative; overflow: hidden; border-radius: 20px; }
+.foto-card img { transition: transform .8s cubic-bezier(.16,1,.3,1), filter .6s; filter: grayscale(1); }
+.foto-card:hover img { transform: scale(1.06); filter: grayscale(0); }
+.foto-card .seta { transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.foto-card:hover .seta { transform: translateX(4px) rotate(-45deg); }
+```
+
+### Foto que se revela ao rolar (cortina)
+```js
+gsap.utils.toArray('[data-revela]').forEach(el => {
+  gsap.fromTo(el, { clipPath: 'inset(15% 15% 15% 15% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 40%', scrub: true } });
+});
+```
+
+### Card de vídeo que abre em tela cheia
+```html
+<button class="video-card" data-video="https://www.youtube.com/embed/ID?autoplay=1">▶ Assistir</button>
+<dialog class="video-modal"><iframe allow="autoplay; fullscreen" allowfullscreen></iframe></dialog>
+```
+```js
+const modal = document.querySelector('.video-modal');
+document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => {
+  modal.querySelector('iframe').src = b.dataset.video; modal.showModal();
+}));
+modal?.addEventListener('click', e => { if (e.target === modal) { modal.close(); modal.querySelector('iframe').src = ''; } });
+```
+
+### Menu que vira pílula de vidro ao rolar
+```js
+const menu = document.querySelector('.menu');
+ScrollTrigger.create({ start: 80, onUpdate: s => menu.classList.toggle('menu--rolou', s.scroll() > 80) });
+```
+```css
+.menu { transition: all .4s cubic-bezier(.16,1,.3,1); }
+.menu--rolou { margin: 12px auto; max-width: 960px; border-radius: 999px; background: rgb(255 255 255 / .7); backdrop-filter: blur(14px); box-shadow: 0 10px 40px -20px rgb(0 0 0 / .3); }
+```
+
+### Carrossel que arrasta com o dedo (depoimentos e projetos, só CSS)
+```css
+.carrossel { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+.carrossel > * { flex: 0 0 min(85%, 420px); scroll-snap-align: start; }
+```
+As setas só chamam `carrossel.scrollBy({ left: 440, behavior: 'smooth' })`.
+
+### Bento com destaque ao passar o mouse
+```css
+.bento:has(.bento__card:hover) .bento__card:not(:hover) { opacity: .55; transform: scale(.98); }
+.bento__card { transition: opacity .4s, transform .4s cubic-bezier(.16,1,.3,1); }
+```
+
+### Palavra gigante de marca d'água que anda com a rolagem
+```js
+gsap.to('.marca-dagua', { xPercent: -20, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+```
+
+### Formulário vivo
+Campo com rótulo que sobe ao focar, borda na cor de destaque, botão que mostra "Enviando..." e depois um check animado. Erro aparece embaixo do campo com um leve tremido (`x: [-6, 6, -4, 4, 0]`).
+
+## Mínimo de interatividade (obrigatório)
+Toda landing page entrega pelo menos isto:
+- [ ] rolagem suave e entrada ao rolar em tudo
+- [ ] hero com profundidade: 2 ou 3 cards flutuando por cima da foto, que se mexem com o mouse (no celular, só o flutuar leve)
+- [ ] fotos com hover (zoom, P&B para cor ou seta que anda) e pelo menos 1 foto que se revela ao rolar
+- [ ] 1 seção "momento uau" (pin com passos, rolagem horizontal, linha que se desenha ou produto que muda de tela)
+- [ ] números de prova contando
+- [ ] menu que muda ao rolar
+- [ ] carrossel que arrasta (depoimentos ou projetos) ou bento com destaque no hover
+- [ ] faixa de logos em movimento, se tiver logos
+- [ ] formulário vivo (rótulo que sobe, validação, estado de enviando e de sucesso)
+- [ ] botões com microinteração (seta que anda, magnético no desktop)
+
 ## Quanto usar
-Numa landing page de conversão, a dose certa costuma ser esta:
-- rolagem suave + entrada ao rolar em tudo (base)
+O mínimo acima é a base. A partir dele, a dose certa costuma ser esta:
 - 1 efeito de destaque no hero (título palavra por palavra ou imagem com parallax)
-- 1 seção "momento uau" (pin com passos, rolagem horizontal ou linha que se desenha)
-- microinterações em botões e cards
-- contador nos números de prova
+- 1 seção "momento uau", e não três
+- o resto das interações bem sutis, para não competir com o conteúdo
 
 No celular, desligue os efeitos de mouse (magnético, tilt, brilho) e simplifique o pin se ele travar. Teste a rolagem no celular de verdade antes de entregar.
