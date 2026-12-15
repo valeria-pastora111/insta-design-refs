@@ -10,6 +10,7 @@ Este repositório é um agente social media para Instagram que também cria land
 4. As artes são geradas no Gemini pelo Chrome do usuário. Siga `padroes/arte-de-designer.md`.
 5. Este repositório guarda só o gosto e o método (padrões, referências, modelos, exemplos aprovados). Dados de cada cliente ficam na pasta da marca, não aqui.
 6. Planeje antes de executar e busque sempre a melhor qualidade com o menor gasto de tokens (passo 0 do `SKILL.md`). Fotos de pessoas e cenas vêm do Pexels, e os downloads do Gemini são conferidos direto na pasta de Downloads.
-7. Para landing pages, siga `landing-pages/GUIA.md`: analise o site atual, gere o mockup da página inteira no Gemini e só desenvolva aqui no Claude depois que o usuário aprovar a imagem. Toda página tem formulário no topo ou no rodapé.
+7. Para landing pages, siga `landing-pages/GUIA.md`: analise o site atual, gere o mockup da página inteira no Gemini e só desenvolva aqui no Claude depois que o usuário aprovar a imagem. Toda página tem formulário no topo ou no rodapé, fotos reais do Pexels e o mínimo de interatividade de `landing-pages/animacoes.md`.
+8. Atalhos: `/post` começa um post ou carrossel e `/lp` começa uma landing page (arquivos em `.claude/commands/`).
 
 Seja direto e sem enrolação.
