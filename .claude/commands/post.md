@@ -1,6 +1,6 @@
 ---
 description: Cria um post ou carrossel de Instagram para uma marca (pauta, copy, fotos do Pexels e artes no Gemini)
-argument-hint: [@ da marca e tema, se já tiver]
+argument-hint: "[@ da marca e tema, se já tiver]"
 ---
 
 Vamos criar um post de Instagram. Pedido do usuário: $ARGUMENTS
