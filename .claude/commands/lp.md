@@ -1,11 +1,11 @@
 ---
 description: Cria uma landing page para uma marca (análise do site atual, mockup no Gemini, fotos do Pexels e desenvolvimento com animações)
-argument-hint: [@ da marca ou pedido]
+argument-hint: "[@ da marca ou pedido]"
 ---
 
 Vamos criar uma landing page. Pedido do usuário: $ARGUMENTS
 
-Siga `landing-pages/GUIA.md` do começo, respeitando o passo 0 do `SKILL.md` (planejar antes e gastar pouco). Leia também `landing-pages/referencias-lp.md`, `landing-pages/design.md` e `landing-pages/animacoes.md` só na hora em que cada um for necessário.
+Siga `landing-pages/GUIA.md` do começo, respeitando o passo 0 do `SKILL.md` (planejar antes e gastar pouco). Antes de tudo, leia `aprendizados.md` deste repositório e, quando souber a marca, o `aprendizados.md` dela. Leia também `landing-pages/referencias-lp.md`, `landing-pages/design.md` e `landing-pages/animacoes.md` só na hora em que cada um for necessário.
 
 1. Se o pedido não disser a marca, pergunte: "Qual é o @ do Instagram ou o nome da marca da página?". Leia `~/Desktop/<marca>/marca.md` e não pergunte de novo o que já está lá.
 2. Se a marca já tem site, analise o site atual e salve `diagnostico.md`.
@@ -14,5 +14,6 @@ Siga `landing-pages/GUIA.md` do começo, respeitando o passo 0 do `SKILL.md` (pl
 5. Gere no Gemini o mockup da página inteira e espere o meu ok antes de desenvolver.
 6. Depois do ok, gere os assets e desenvolva aqui no Claude, com o nível de interatividade de `animacoes.md`.
 7. Revise no celular, no tablet e no desktop e só publique com o meu ok.
+8. Anote nos aprendizados o que eu aprovei ou corrigi.
 
 Responda sempre em português do Brasil.
