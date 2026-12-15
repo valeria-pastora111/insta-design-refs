@@ -7,8 +7,11 @@ Este módulo é a parte do agente que cria landing pages. Ele usa a mesma pasta 
 1. **Toda página tem formulário**, no topo (dentro ou logo abaixo do hero) ou no rodapé (bloco final antes do rodapé). O ideal é ter nos dois lugares, com os mesmos campos. Botão de WhatsApp pode existir, mas não substitui o formulário.
 2. **Analise o site atual antes de criar o novo** (passo 1). Nada de começar do zero sem saber o que a página de hoje faz bem e o que ela erra.
 3. **O código só começa depois que o usuário aprovar a imagem do Gemini** (o mockup da página inteira). O desenvolvimento é feito aqui no próprio Claude, a partir do mockup aprovado e dos assets gerados.
+4. **Fotos reais do Pexels em toda página**, como nos posts: no mínimo 3 a 5 fotos com gente real (hero, seções, CTA final). O mascote e as ilustrações são complemento, nunca a única imagem da página.
+5. **A página é interativa**: cumpra o mínimo de interatividade de `animacoes.md`. Página parada, só com texto aparecendo ao rolar, não passa.
 
 Leia junto:
+- `landing-pages/referencias-lp.md`, com os estilos de landing page de que o usuário gosta
 - `landing-pages/design.md`, a régua de layout, alinhamento, tipografia e design criativo
 - `landing-pages/animacoes.md`, que traz as animações, os efeitos e o código pronto
 - `modelos/briefing-lp.md`, o modelo do briefing da página
@@ -16,7 +19,7 @@ Leia junto:
 ## Fluxo
 
 ### 0. Planejar (seguindo o passo 0 do `SKILL.md`)
-Antes de abrir qualquer ferramenta, defina em poucas linhas o objetivo da página, as seções, de onde vem cada imagem (Gemini, Pexels ou material da marca), as animações principais e onde a página vai ser publicada.
+Antes de abrir qualquer ferramenta, defina em poucas linhas o objetivo da página, a referência de estilo (de `referencias-lp.md`), as seções, de onde vem cada imagem (Pexels, Gemini ou material da marca), as interações principais e onde a página vai ser publicada.
 
 ### 1. Analisar o site atual
 Se a marca já tem site ou landing page, analise antes de desenhar qualquer coisa. A página nova nasce do que precisa ser ajustado na atual.
@@ -54,8 +57,9 @@ Ajuste conforme o objetivo (captura de lead é mais curta, venda direta é mais 
 ### 4. Mockup da página inteira no Gemini
 Peça ao Gemini **uma imagem da página completa**, desktop, em formato vertical bem alto, para enxergar o design como um todo antes de codar.
 
-- Use o modelo de prompt do fim deste arquivo
-- Anexe o logo, o mascote e as fotos do Pexels escolhidas
+- Use o modelo de prompt do fim deste arquivo e os trechos de `referencias-lp.md`
+- **Antes do mockup, escolha as fotos do Pexels** (veja o passo 5) e anexe todas no Gemini, dizendo em qual seção entra cada uma e pedindo para usar as fotos enviadas, sem criar outras pessoas. Anexe também o logo e, se tiver, o mascote
+- Peça no mockup os cards flutuando por cima das fotos (número, mini gráfico, vídeo) e os estados de interação que vão existir (card em destaque, botão com seta)
 - Descreva seção por seção, com o texto exato, o layout, as cores em HEX e as fontes
 - Se a imagem inteira sair pequena ou ilegível, peça em 2 ou 3 partes (topo, meio, fim) mantendo o mesmo estilo
 - Confira contra a estrutura e corrija só a parte que veio errada
@@ -63,9 +67,20 @@ Peça ao Gemini **uma imagem da página completa**, desktop, em formato vertical
 - Salve em `mockup/` e mostre ao usuário. **Só passe para o código depois do ok do usuário na imagem do Gemini.** Se ele pedir ajuste, corrija o mockup primeiro e peça o ok de novo.
 
 ### 5. Gerar os assets
-Com o mockup aprovado, gere separado cada imagem que a página precisa. Tudo de uma vez numa conversa do Gemini, uma imagem por asset, pedindo o mesmo estilo do mockup:
+As imagens da página vêm de dois lugares.
 
-- imagem principal do hero (de preferência com fundo transparente ou fundo liso fácil de recortar)
+**Fotos do Pexels (gente real, ambiente, produto em uso)**
+- Para cada seção com foto, defina 2 ou 3 termos de busca em inglês pensando no tratamento: "portrait studio dark background" para recortar, "black and white portrait" para grade P&B, "person using laptop office" para seção de produto, paisagem ou ambiente para o CTA final
+- Antes de buscar, olhe `fotos/` da marca e reaproveite o que servir
+- Faça todas as buscas da página de uma vez e baixe só as escolhidas (horizontais e verticais, conforme o lugar)
+- Trate as fotos com a cara da marca: recorte do fundo, duotone na cor de destaque, preto e branco com contraste ou gradiente por cima. Dá para fazer no Gemini ("recorte a pessoa desta foto com fundo transparente", "aplique duotone [cor] e preto") ou em CSS (`filter`, `mix-blend-mode`)
+- Salve em `fotos/` da marca e anote os links no `copy.md`
+
+**Gemini (o que não existe em banco de foto)**
+
+Com o mockup aprovado, gere separado cada imagem que falta. Tudo de uma vez numa conversa do Gemini, uma imagem por asset, pedindo o mesmo estilo do mockup:
+
+- versões tratadas das fotos do Pexels (recorte, duotone), quando não der para fazer em CSS
 - ilustrações e ícones das seções, sempre no mesmo traço
 - poses do mascote, se tiver
 - fundos, texturas e formas decorativas (blobs, grids, brilhos)
@@ -97,6 +112,8 @@ Abra a página no navegador e confira:
 - [ ] celular (375px), tablet (768px) e desktop (1440px) sem nada quebrado ou cortado
 - [ ] alinhamento: tudo encaixa no grid, nada "quase alinhado"
 - [ ] animações suaves, sem travar a rolagem, e com `prefers-reduced-motion` respeitado
+- [ ] mínimo de interatividade de `animacoes.md` cumprido e testado com mouse e com o dedo
+- [ ] fotos reais do Pexels na página (não só mascote ou ilustração)
 - [ ] formulário no topo e/ou no rodapé, enviando de verdade, com validação, mensagem de sucesso e evento de conversão
 - [ ] textos sem erro de português, botões funcionando, links certos
 - [ ] carregamento rápido (imagens leves, nada pesado acima da dobra)
