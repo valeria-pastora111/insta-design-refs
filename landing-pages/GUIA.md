@@ -86,7 +86,7 @@ Com o mockup aprovado, gere separado cada imagem que falta. Tudo de uma vez numa
 - fundos, texturas e formas decorativas (blobs, grids, brilhos)
 - mockups de celular e notebook com a tela do produto
 
-Confira os downloads pela pasta de Downloads (passo 5 do `SKILL.md`), renomeie com nome que diga o que é (`hero-mascote.png`, `icone-passo-1.png`) e mova para `assets/`. Fotos de pessoas vêm do Pexels, como nos posts.
+Baixe pelo link de cada imagem, aberta em outra guia, e confira pela pasta de Downloads (passo 5 do `SKILL.md`). Renomeie com nome que diga o que é (`hero-mascote.png`, `icone-passo-1.png`) e mova para `assets/`. Fotos de pessoas vêm do Pexels, como nos posts.
 
 Antes de usar, otimize: converta para WebP, redimensione para o tamanho máximo em que aparece (no máximo 2x) e deixe cada imagem abaixo de 300 KB sempre que der.
 
@@ -126,6 +126,7 @@ Tire prints em escala reduzida só das larguras que importam, para gastar pouco.
 - Pergunte onde publicar (Netlify, Vercel, Cloudflare Pages, hospedagem do cliente) e publique só com o ok do usuário.
 - Salve `copy.md` com a estrutura e os textos e um `README.md` curto dizendo como editar.
 - Registre a página em `historico-posts.md` da marca, numa seção "Landing pages", com link e data.
+- Registre nos arquivos de aprendizados o que o usuário aprovou e o que corrigiu nesta página ("Memória de gosto" no `SKILL.md`).
 
 ## Pasta de cada página
 
