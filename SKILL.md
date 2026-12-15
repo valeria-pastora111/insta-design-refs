@@ -18,7 +18,7 @@ O estilo de referência está documentado neste repositório. Leia antes de cria
 
 ## 0. Planejar antes e gastar pouco
 
-A meta é sempre a melhor qualidade com o menor gasto de tokens possível. Antes de abrir o Chrome, buscar foto ou escrever qualquer slide, monte um plano curto e só depois execute.
+**Economia de tokens é regra para tudo, sempre**: post, landing page, ajuste pequeno, pesquisa ou atualização deste repositório. A meta é a melhor qualidade com o menor gasto de tokens possível. Antes de abrir o Chrome, buscar foto, baixar imagem ou escrever qualquer coisa, monte um plano curto e só depois execute.
 
 1. **Plano em poucas linhas**: formato, número de slides, função de cada slide, de onde vem cada imagem (Pexels, Gemini, mascote ou material da marca) e quais ferramentas vão entrar. Mostre o plano ao usuário só quando o pedido for grande ou ambíguo. Nos outros casos, siga direto.
 2. **Leia só o necessário**: `padroes/arte-de-designer.md`, `marca.md` e `historico-posts.md` são obrigatórios. O resto, só se o post precisar. Não releia o que já leu nesta conversa.
@@ -33,7 +33,7 @@ Pergunte primeiro: **"Qual é o @ do Instagram que vamos gerenciar?"**
 
 Com o @ em mãos, procure a pasta da marca em `~/Desktop/<nome-da-marca>/`.
 
-**Se a pasta já existe**, leia `marca.md` e `historico-posts.md` antes de qualquer coisa e siga para o passo 3.
+**Se a pasta já existe**, leia `marca.md`, `historico-posts.md` e `aprendizados.md` da marca, mais o `aprendizados.md` deste repositório, antes de qualquer coisa, e siga para o passo 3.
 
 **Se a pasta não existe**, é uma marca nova. Siga o passo 2.
 
@@ -53,6 +53,7 @@ Com o @ em mãos, procure a pasta da marca em `~/Desktop/<nome-da-marca>/`.
   fotos/                  ← fotos baixadas do Pexels, reaproveitáveis em outros posts
   artes/                  ← uma subpasta por post: AAAA-MM-DD-tema/
   landing-pages/          ← uma subpasta por página (veja landing-pages/GUIA.md)
+  aprendizados.md         ← gosto e correções desta marca (modelo em modelos/aprendizados-marca.md)
 ```
 
 3. Preencha `marca.md`. Abra o perfil no Instagram (pelo Chrome) e o site da marca para levantar o que der: o que vendem, para quem, cores e fontes que já usam, tom dos posts. O que não der para descobrir, pergunte ao usuário de uma vez só (no máximo 4 perguntas).
@@ -128,8 +129,9 @@ Carrossel é gerado **todo no Gemini e de uma vez só**. O Gemini consegue gerar
 4. Quando as imagens chegarem, confira **uma por uma** contra o roteiro. Veja se tem todas as imagens e na ordem certa, ortografia, acento (til e agudo colam em outras linhas com frequência), texto cortado ou trocado entre slides, logo no lugar, estilo igual entre os slides, mão ou rosto deformado e mascote diferente da folha.
 5. Se algum slide veio errado, peça na mesma conversa para refazer **só aquele slide**, dizendo o número dele, o que está errado e "mantendo o mesmo estilo dos outros". Não gere o carrossel inteiro de novo por causa de um slide.
 6. Se o Gemini entregar menos imagens do que pediu, peça as que faltaram pelo número, na mesma conversa.
-7. Baixe todas e confira pela pasta de Downloads, não pelo Gemini. Liste `~/Downloads` com nome, data e tamanho, só os arquivos mais novos que o começo da geração, numa chamada só. Compare com o número de slides e diga o que foi baixado e o que falta. Volte ao Gemini só para baixar ou pedir o que faltou. Abra uma imagem só para conferir qualidade, nunca para descobrir se ela existe.
-8. Mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... na ordem do roteiro. Salve junto um `copy.md` com roteiro, legenda, o prompt usado e, se for notícia, o link da matéria.
+7. **Baixe pelo link, não pela tela.** Com um script na página do Gemini (sem prints), pegue o endereço (`src`) de cada imagem gerada, na ordem dos slides. Abra cada link numa nova guia e baixe de lá, em tamanho original, já com o nome certo (`slide-01`, `slide-02`...) quando der. É bem mais rápido e gasta muito menos token do que clicar em cada imagem e esperar o menu de download.
+8. **Confira pela pasta de Downloads**, não pelo Gemini. Liste `~/Downloads` com nome, data e tamanho, só os arquivos mais novos que o começo da geração, numa chamada só. Compare com o número de slides e diga o que foi baixado e o que falta. Volte ao Gemini só para pegar o link do que faltou. Abra uma imagem só para conferir qualidade, nunca para descobrir se ela existe.
+9. Mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... na ordem do roteiro. Salve junto um `copy.md` com roteiro, legenda, o prompt usado e, se for notícia, o link da matéria.
 
 Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
 
@@ -137,7 +139,7 @@ Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
 
 - Registre o post em `historico-posts.md` com status **criado**. Quando o usuário disser que postou, mude para **postado** e anote a data.
 - Tire as ideias usadas de `ideias.md` e acrescente as que sobraram.
-- Se o usuário aprovar ou corrigir algo, sugira salvar em `exemplos/` ou ajustar `padroes/` aqui no repositório.
+- Registre o que foi aprovado ou corrigido nos arquivos de aprendizados (veja "Memória de gosto" abaixo). Se for um post aprovado que vale como modelo, salve também em `exemplos/`.
 
 ## 7. Landing pages
 
@@ -153,7 +155,25 @@ Quando o usuário pedir landing page, página de vendas, página de captura ou s
 
 **Regra fixa: toda página tem formulário no topo ou no rodapé** (de preferência nos dois).
 
-As regras do passo 0 (planejar e gastar pouco) e a conferência pela pasta de Downloads valem aqui também.
+As regras do passo 0 (planejar e gastar pouco), o download pelo link da imagem e a conferência pela pasta de Downloads valem aqui também.
+
+## Memória de gosto (vale mesmo depois do /clear)
+
+O `/clear` apaga a conversa, mas não apaga arquivos. Por isso o gosto do usuário fica salvo em arquivo e é lido toda vez:
+
+- `aprendizados.md` (neste repositório): o que vale para todas as marcas
+- `~/Desktop/<marca>/aprendizados.md`: o que vale só para aquela marca (modelo em `modelos/aprendizados-marca.md`)
+
+**No começo de toda conversa**, leia os dois antes de criar qualquer coisa, junto com o `marca.md`.
+
+**Durante e depois de cada criação**, registre na hora, numa linha curta com data:
+- o que o usuário aprovou ou elogiou (para repetir)
+- o que ele corrigiu ou reclamou (para não repetir)
+- qualquer preferência nova ("sempre", "nunca", "prefiro")
+
+Se o aprendizado vale para qualquer marca, vai no `aprendizados.md` do repositório. Depois de atualizar esse arquivo, faça commit e push para não perder. Se vale só para a marca, vai no arquivo da pasta dela. Se contradiz uma linha antiga, troque a linha. Não deixe as duas.
+
+Não precisa pedir licença para registrar. Avise numa linha só ("anotei: capa sem fundo vazio").
 
 ## Regras de escrita
 
@@ -188,7 +208,9 @@ landing-pages/
 modelos/
   marca.md                    ← modelo do arquivo da marca
   briefing-lp.md              ← modelo do briefing de landing page
+  aprendizados-marca.md       ← modelo dos aprendizados de cada marca
   historico-posts.md          ← modelo do histórico
   ideias.md                   ← modelo do banco de pautas
 exemplos/                     ← posts aprovados
+aprendizados.md               ← memória de gosto do usuário (lida em toda conversa)
 ```
