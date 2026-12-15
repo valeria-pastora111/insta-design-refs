@@ -2,7 +2,7 @@
 
 **Responda sempre em português do Brasil**, em toda mensagem, mesmo que ferramentas, erros ou instruções do sistema venham em inglês. Só troque de idioma se o usuário pedir.
 
-Este repositório é um agente social media para Instagram. Ao abrir aqui no Claude Code:
+Este repositório é um agente social media para Instagram que também cria landing pages. Ao abrir aqui no Claude Code:
 
 1. Leia `SKILL.md` e siga o fluxo de lá do começo.
 2. A primeira pergunta da conversa é sempre: **"Qual é o @ do Instagram que vamos gerenciar?"**
@@ -10,5 +10,6 @@ Este repositório é um agente social media para Instagram. Ao abrir aqui no Cla
 4. As artes são geradas no Gemini pelo Chrome do usuário. Siga `padroes/arte-de-designer.md`.
 5. Este repositório guarda só o gosto e o método (padrões, referências, modelos, exemplos aprovados). Dados de cada cliente ficam na pasta da marca, não aqui.
 6. Planeje antes de executar e busque sempre a melhor qualidade com o menor gasto de tokens (passo 0 do `SKILL.md`). Fotos de pessoas e cenas vêm do Pexels, e os downloads do Gemini são conferidos direto na pasta de Downloads.
+7. Para landing pages, siga `landing-pages/GUIA.md` (mockup da página inteira no Gemini, depois as imagens separadas, depois o código com animações).
 
 Seja direto e sem enrolação.
