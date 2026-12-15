@@ -3,7 +3,7 @@
 Animação serve para guiar o olho e dar sensação de qualidade, não para enfeitar. Regra de ouro: **poucas animações, todas suaves e consistentes**. Se a pessoa nota a animação mais do que o conteúdo, passou do ponto.
 
 ## Princípios
-- **Duração**: microinteração de 150 a 250ms, entrada de elemento de 500 a 800ms, transição grande de até 1.2s.
+- **Duração**: microinteração de 150 a 250ms, entrada de elemento de 400 a 600ms (mais que isso, quem rola rápido passa por espaço vazio), transição grande de até 1.2s.
 - **Curva**: nunca `linear` em movimento. Use `cubic-bezier(0.16, 1, 0.3, 1)` (sai rápido e freia suave) ou, no GSAP, `power3.out` / `expo.out`.
 - **Distância curta**: entrada de baixo para cima com 20 a 40px e opacidade de 0 a 1. Nada de voar da tela toda.
 - **Escalonar (stagger)**: itens de uma lista entram com 60 a 100ms de diferença.
@@ -49,7 +49,7 @@ Coloque `data-reveal` em qualquer elemento.
 ```js
 gsap.registerPlugin(ScrollTrigger);
 gsap.utils.toArray('[data-reveal]').forEach(el => {
-  gsap.from(el, { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out',
+  gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out',
     scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
 });
 // lista com stagger
@@ -241,6 +241,89 @@ gsap.to('.marca-dagua', { xPercent: -20, ease: 'none', scrollTrigger: { trigger:
 ### Formulário vivo
 Campo com rótulo que sobe ao focar, borda na cor de destaque, botão que mostra "Enviando..." e depois um check animado. Erro aparece embaixo do campo com um leve tremido (`x: [-6, 6, -4, 4, 0]`).
 
+## Catálogo de efeitos por categoria
+
+O objetivo dos efeitos não é enfeitar, e sim **levar o olho até o botão do CTA**. Efeito que deixa a página lenta ou confusa derruba a conversão e o ROAS. Cada efeito abaixo diz onde usar.
+
+### 1. Profundidade e luz (tira a cara de template chapado)
+
+**Glassmorphism (vidro).** Fundo semitransparente com desfoque e borda fina clara. Use no menu fixo, em cards flutuando sobre foto e em selos de destaque.
+```css
+.vidro { background: rgb(255 255 255 / .08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgb(255 255 255 / .14); border-radius: 20px; }
+```
+
+**Luz difusa (ambient glow e mesh gradient).** Esferas de cor com desfoque bem alto no fundo de seções escuras. Use atrás do hero ou atrás do mockup do produto para criar um foco no centro.
+```css
+.glow { position: relative; isolation: isolate; }
+.glow::before { content: ''; position: absolute; z-index: -1; width: 520px; aspect-ratio: 1; left: 50%; top: 40%; translate: -50% -50%;
+  background: radial-gradient(circle, var(--destaque) 0%, transparent 65%); filter: blur(80px); opacity: .45; pointer-events: none; }
+```
+
+**Grão (noise).** Camada quase invisível (2% a 4% de opacidade) de ruído por cima de cor chapada ou degradê. Dá textura editorial e tira o aspecto plástico. A receita está em "Fundo com grão e gradiente em malha", acima. Use `opacity: .03`.
+
+**Borda com gradiente sutil (1px border glow).** Em vez de borda cinza, um degradê que vai do claro no topo ao transparente embaixo, como luz batendo de cima.
+```css
+.borda-luz { position: relative; border-radius: 20px; background: var(--card); }
+.borda-luz::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+```
+
+### 2. Microinterações (feedback e vontade de clicar)
+
+**Brilho passante no botão (shimmer).** Um feixe de luz diagonal passa pelo botão de tempos em tempos. Use **só no CTA principal**, para puxar o olhar sem agredir.
+```css
+.btn-cta { position: relative; overflow: hidden; }
+.btn-cta::after { content: ''; position: absolute; inset: 0; translate: -120% 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%);
+  animation: brilho 4s ease-in-out infinite 1.5s; }
+@keyframes brilho { 0%, 70% { translate: -120% 0; } 100% { translate: 120% 0; } }
+```
+
+**Elevação no hover (lift).** O card de benefício ou de plano sobe um pouco, ganha sombra mais difusa e a borda acende na cor de destaque.
+```css
+.card-lift { border: 1px solid var(--borda); transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s, border-color .3s; }
+.card-lift:hover { transform: translateY(-4px); border-color: var(--destaque); box-shadow: 0 20px 40px -20px rgb(0 0 0 / .35); }
+```
+
+**Card lanterna (spotlight).** Em grade de cards escuros, o mouse ilumina a borda ou o fundo do card onde está. É a receita "Brilho que segue o mouse no card", acima. Para acender só a borda, use a mesma variável `--x/--y` no `::before` da borda com gradiente.
+
+### 3. Movimento e ritmo de leitura
+
+**Entrada ao rolar (scroll reveal).** Elementos sobem de 20 a 24px com fade. Duração curta, de 0.4 a 0.6s. Se demorar, quem rola rápido passa por um espaço vazio. A receita está em "Entrada ao rolar", acima.
+
+**Faixa infinita (marquee).** Barra horizontal rodando sem parar. Use em prova social (logos), benefícios curtos com ícones ou aviso de oferta. A receita está em "Faixa infinita", acima.
+
+**Cards que se empilham (stacking cards).** Ao rolar, um card para no topo e o próximo desliza por cima. Use para explicar o passo a passo ("como funciona em 4 etapas") sem deixar a página infinita.
+```css
+.pilha { display: grid; gap: 24px; }
+.pilha__card { position: sticky; top: calc(96px + var(--i) * 16px); min-height: 60vh; border-radius: 28px; }
+```
+```js
+// escurece e diminui de leve o card que ficou embaixo
+gsap.utils.toArray('.pilha__card').forEach((card, i, todos) => {
+  card.style.setProperty('--i', i);
+  if (i < todos.length - 1) gsap.to(card, { scale: .94, opacity: .6, ease: 'none',
+    scrollTrigger: { trigger: todos[i + 1], start: 'top bottom', end: 'top 30%', scrub: true } });
+});
+```
+
+### 4. Tipografia e destaque de copy
+
+**Marca-texto na palavra-chave.** Sublinhado orgânico, como pincel, ou caixa de cor sólida atrás de 1 ou 2 palavras do título. É o mesmo destaque dos posts. Dá para animar o marca-texto "pintando" quando o título aparece.
+```css
+.marca { background: linear-gradient(var(--destaque), var(--destaque)) no-repeat 0 85% / 0% 40%; transition: background-size .8s cubic-bezier(.16,1,.3,1) .3s; }
+.marca.ativo { background-size: 100% 40%; }
+```
+```js
+gsap.utils.toArray('.marca').forEach(m => ScrollTrigger.create({ trigger: m, start: 'top 85%', once: true, onEnter: () => m.classList.add('ativo') }));
+```
+
+**Gradiente no texto.** Degradê sutil em palavras de impacto do título (branco para cinza claro, ou para a cor da marca).
+```css
+.texto-gradiente { background: linear-gradient(90deg, #fff, var(--destaque)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+```
+
 ## Mínimo de interatividade (obrigatório)
 Toda landing page entrega pelo menos isto:
 - [ ] rolagem suave e entrada ao rolar em tudo
@@ -252,12 +335,35 @@ Toda landing page entrega pelo menos isto:
 - [ ] carrossel que arrasta (depoimentos ou projetos) ou bento com destaque no hover
 - [ ] faixa de logos em movimento, se tiver logos
 - [ ] formulário vivo (rótulo que sobe, validação, estado de enviando e de sucesso)
-- [ ] botões com microinteração (seta que anda, magnético no desktop)
+- [ ] botões com microinteração (seta que anda, magnético no desktop) e brilho passante só no CTA principal
 
-## Quanto usar
-O mínimo acima é a base. A partir dele, a dose certa costuma ser esta:
-- 1 efeito de destaque no hero (título palavra por palavra ou imagem com parallax)
-- 1 seção "momento uau", e não três
-- o resto das interações bem sutis, para não competir com o conteúdo
+## Como montar sem estragar a performance
 
-No celular, desligue os efeitos de mouse (magnético, tilt, brilho) e simplifique o pin se ele travar. Teste a rolagem no celular de verdade antes de entregar.
+A página é para tráfego pago, então velocidade vem antes de efeito. Monte em três camadas.
+
+**Camada 1, base (sempre, leve):** rolagem suave, entrada ao rolar curta, microinteração nos botões e formulário vivo. É o que faz a página parecer viva sem pesar.
+
+**Camada 2, no máximo 3 efeitos de destaque**, um de cada tipo:
+- 1 de **atmosfera**: luz difusa, grão ou vidro
+- 1 de **foco no CTA**: brilho passante no botão principal + elevação no hover
+- 1 de **ritmo**: entrada ao rolar caprichada, faixa de logos, cards que se empilham ou a seção "momento uau"
+
+**Camada 3, interações das fotos e cards**: os cards flutuando no hero, o hover nas fotos e o carrossel. Elas são leves e ajudam a página a não ficar parada.
+
+Mais que isso polui e pesa. Se for escolher entre um efeito novo e a página carregar rápido, fique com a velocidade.
+
+**No celular (menos de 768px):**
+- desligue tudo que depende de mouse (magnético, tilt, lanterna, cards seguindo o mouse)
+- deixe só a entrada ao rolar leve e o flutuar dos cards
+- botão do CTA sempre visível (fixo no rodapé da tela, se a página for longa)
+- simplifique ou tire o pin se ele travar
+```js
+const desktop = matchMedia('(min-width: 768px) and (pointer: fine)').matches;
+if (desktop) { /* ativa magnético, tilt, lanterna e cards que seguem o mouse */ }
+```
+
+**Regra da GPU:** anime só `transform` e `opacity`. Não anime `width`, `height`, `margin` nem sombra gigante em loop. Isso engasga celular fraco e derruba o Core Web Vitals. `backdrop-filter` e `filter: blur` pesam: use em poucos elementos e nunca em algo que fica animando o tempo todo.
+
+**Meta:** nota de performance do PageSpeed no celular de 85 ou mais. Se ficar abaixo, corte efeito antes de cortar conteúdo.
+
+Teste a rolagem no celular de verdade antes de entregar.
