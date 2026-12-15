@@ -16,6 +16,17 @@ O estilo de referência está documentado neste repositório. Leia antes de cria
 - `referencias/perfis/` tem a análise de cada perfil de referência (V4 e Skale por enquanto)
 - `exemplos/` tem posts aprovados
 
+## 0. Planejar antes e gastar pouco
+
+A meta é sempre a melhor qualidade com o menor gasto de tokens possível. Antes de abrir o Chrome, buscar foto ou escrever qualquer slide, monte um plano curto e só depois execute.
+
+1. **Plano em poucas linhas**: formato, número de slides, função de cada slide, de onde vem cada imagem (Pexels, Gemini, mascote ou material da marca) e quais ferramentas vão entrar. Mostre o plano ao usuário só quando o pedido for grande ou ambíguo. Nos outros casos, siga direto.
+2. **Leia só o necessário**: `padroes/arte-de-designer.md`, `marca.md` e `historico-posts.md` são obrigatórios. O resto, só se o post precisar. Não releia o que já leu nesta conversa.
+3. **Agrupe as ações**: busque, baixe e confira em lote, numa chamada só sempre que der, e não uma vez por imagem ou por slide.
+4. **Prefira texto a imagem**: para saber se um arquivo existe, liste a pasta. Para ler uma página, pegue o texto dela. Print de tela só quando o visual for o que importa, e em escala reduzida.
+5. **Não refaça o que está pronto**: slide, prompt ou foto aprovada é reaproveitada. Se só um slide mudou, mexa só nele.
+6. **Escreva enxuto**: nada de narrar o processo ou repetir o que o usuário já viu.
+
 ## 1. Começo de toda conversa: qual marca?
 
 Pergunte primeiro: **"Qual é o @ do Instagram que vamos gerenciar?"**
@@ -39,6 +50,7 @@ Com o @ em mãos, procure a pasta da marca em `~/Desktop/<nome-da-marca>/`.
   logo/                   ← logotipo (PNG com fundo transparente de preferência)
   mascote/                ← folha do personagem, se a marca tiver um
   referencias/            ← prints, fotos, telas do produto que o usuário mandar
+  fotos/                  ← fotos baixadas do Pexels, reaproveitáveis em outros posts
   artes/                  ← uma subpasta por post: AAAA-MM-DD-tema/
 ```
 
@@ -87,6 +99,18 @@ Entregue nesta ordem:
 3. **Legenda**: gancho na primeira linha, corpo, CTA com emoji, 3 a 5 hashtags se fizer sentido.
 4. **Três opções de capa** para teste.
 
+### Fotos do Pexels (para deixar mais humano)
+
+Quando o slide pedir gente real, ambiente de trabalho ou cena do nicho, prefira foto do Pexels (pexels.com) a gerar uma pessoa do zero no Gemini. Foto real passa mais confiança e deixa o post menos com cara de IA.
+
+- No roteiro, marque em cada slide se a imagem vem do Pexels ou do Gemini.
+- Para cada slide com foto, defina 2 ou 3 termos de busca em inglês, que trazem mais resultado, pensando no nicho e no clima da paleta (exemplo: "woman holding phone dark office", "small business owner laptop").
+- Antes de buscar, olhe `fotos/` da marca. Se já tem uma foto que serve e não foi usada nos últimos posts, reaproveite.
+- Busque pelo Chrome ou pela API do Pexels, se houver chave. Faça todas as buscas do post de uma vez.
+- Escolha uma foto por slide: vertical, com espaço livre para o texto e com luz e cor parecidas com a paleta.
+- Baixe só as escolhidas e salve em `fotos/` com nome que diga o que é (`mulher-celular-escritorio.jpeg`). Anote o link da página da foto no `copy.md` do post.
+- O Pexels libera uso comercial sem crédito obrigatório. Mesmo assim, não apresente a pessoa da foto como cliente nem coloque um depoimento na boca dela.
+
 Mostre o roteiro ao usuário e só gere as artes depois do ok (ou se ele já tiver dito para ir direto).
 
 ## 5. Gerar as artes no Gemini
@@ -99,11 +123,12 @@ Carrossel é gerado **todo no Gemini e de uma vez só**. O Gemini consegue gerar
    - o estilo fixo que vale para todas (formato 4:5, paleta em HEX, fontes, logo, posição do logo, barra do rodapé, mascote)
    - um bloco por slide, numerado, com a função do slide, cada texto exato entre aspas e onde ele fica, a pessoa ou o mascote (pose, expressão, posição), a tela ou o objeto, o fundo e os toques de designer (seta, marca-texto, selo, número grande)
    - o pedido para escrever todos os textos exatamente como estão, com acentos corretos
-3. Se a marca tem mascote, anexe a folha do personagem (`mascote/`) nessa mesma mensagem e peça para mantê-lo idêntico em todos os slides. Anexe também o logo e, em post de notícia, o print da manchete.
+3. Se a marca tem mascote, anexe a folha do personagem (`mascote/`) nessa mesma mensagem e peça para mantê-lo idêntico em todos os slides. Anexe também o logo, as fotos do Pexels escolhidas (dizendo em qual slide entra cada uma e pedindo para usar a foto enviada, sem criar outra pessoa) e, em post de notícia, o print da manchete.
 4. Quando as imagens chegarem, confira **uma por uma** contra o roteiro. Veja se tem todas as imagens e na ordem certa, ortografia, acento (til e agudo colam em outras linhas com frequência), texto cortado ou trocado entre slides, logo no lugar, estilo igual entre os slides, mão ou rosto deformado e mascote diferente da folha.
 5. Se algum slide veio errado, peça na mesma conversa para refazer **só aquele slide**, dizendo o número dele, o que está errado e "mantendo o mesmo estilo dos outros". Não gere o carrossel inteiro de novo por causa de um slide.
 6. Se o Gemini entregar menos imagens do que pediu, peça as que faltaram pelo número, na mesma conversa.
-7. Baixe todas e mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... na ordem do roteiro. Salve junto um `copy.md` com roteiro, legenda, o prompt usado e, se for notícia, o link da matéria.
+7. Baixe todas e confira pela pasta de Downloads, não pelo Gemini. Liste `~/Downloads` com nome, data e tamanho, só os arquivos mais novos que o começo da geração, numa chamada só. Compare com o número de slides e diga o que foi baixado e o que falta. Volte ao Gemini só para baixar ou pedir o que faltou. Abra uma imagem só para conferir qualidade, nunca para descobrir se ela existe.
+8. Mova para `~/Desktop/<marca>/artes/AAAA-MM-DD-tema/` com nome `slide-01.jpeg`, `slide-02.jpeg`... na ordem do roteiro. Salve junto um `copy.md` com roteiro, legenda, o prompt usado e, se for notícia, o link da matéria.
 
 Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
 
@@ -121,7 +146,7 @@ Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
 - Número e prova concreta valem mais que adjetivo
 - Não invente dado nem notícia. Pesquise e cite a fonte, ou deixe claro que é exemplo
 - A referência é de estilo, não de conteúdo. Não copie post de ninguém
-- Não use foto de pessoa real famosa nas artes geradas. Use pessoas fictícias, o mascote, ilustração ou fotos que a própria marca mandou
+- Não use foto de pessoa real famosa nas artes geradas. Use fotos do Pexels, pessoas fictícias, o mascote, ilustração ou fotos que a própria marca mandou
 
 ## Estrutura do repositório
 
