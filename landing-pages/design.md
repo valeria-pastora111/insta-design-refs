@@ -42,6 +42,8 @@ A página tem que parecer feita por uma agência boa: limpa, alinhada, com hiera
 - Tire o menu ou deixe ele mínimo em página de anúncio, para não ter fuga.
 
 ## Design criativo (o que deixa a página memorável)
+Antes de escolher, olhe `referencias-lp.md`: é o gosto do usuário. Foto real do Pexels com tratamento (recorte, duotone, P&B) e cards flutuando por cima são a base de quase todas.
+
 Escolha **um conceito visual** e leve ele até o fim, em vez de espalhar 10 efeitos. Exemplos:
 - **Mascote guia**: o mascote aparece em cada seção numa pose diferente, apontando para o conteúdo
 - **Produto protagonista**: o celular ou a tela do produto acompanha a rolagem e muda de tela a cada seção
