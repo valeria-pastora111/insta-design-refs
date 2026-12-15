@@ -116,7 +116,8 @@ Abra a página no navegador e confira:
 - [ ] fotos reais do Pexels na página (não só mascote ou ilustração)
 - [ ] formulário no topo e/ou no rodapé, enviando de verdade, com validação, mensagem de sucesso e evento de conversão
 - [ ] textos sem erro de português, botões funcionando, links certos
-- [ ] carregamento rápido (imagens leves, nada pesado acima da dobra)
+- [ ] carregamento rápido (imagens leves, nada pesado acima da dobra) e PageSpeed no celular de 85 ou mais
+- [ ] no máximo 3 efeitos de destaque (atmosfera, foco no CTA e ritmo) e efeitos de mouse desligados abaixo de 768px
 - [ ] contraste de texto legível e botões grandes o bastante para o dedo
 
 Tire prints em escala reduzida só das larguras que importam, para gastar pouco.
