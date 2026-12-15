@@ -141,14 +141,14 @@ Post estático ou capa avulsa segue o mesmo jeito, com uma imagem só.
 
 ## 7. Landing pages
 
-Quando o usuário pedir landing page, página de vendas, página de captura ou site de uma página, siga `landing-pages/GUIA.md`. Em resumo:
+Quando o usuário pedir landing page, página de vendas, página de captura ou site de uma página (ou usar o comando `/lp`), siga `landing-pages/GUIA.md`. Em resumo:
 
 1. Comece pela mesma pergunta do passo 1 (qual marca) e leia `marca.md`. Não pergunte de novo o que já está lá.
 2. Se a marca já tem site, analise o site atual antes de tudo e salve o que fica e o que muda em `diagnostico.md`.
 3. Monte o briefing (`modelos/briefing-lp.md`), a estrutura das seções e a copy.
 4. Gere no Gemini o mockup da página inteira. **O desenvolvimento só começa depois que o usuário aprovar essa imagem.**
-5. Gere no Gemini cada imagem da página separada (hero, ilustrações, ícones, poses do mascote, fundos), com fotos de pessoas vindas do Pexels.
-6. Desenvolva a página aqui no Claude, em HTML, CSS e JS com animações (GSAP, Lenis), seguindo `landing-pages/design.md` e `landing-pages/animacoes.md`.
+5. Use fotos reais do Pexels em toda página (no mínimo 3 a 5, com gente) e gere no Gemini só o que não existe em banco de foto (tratamento das fotos, ilustrações, ícones, fundos, mascote como complemento). Os estilos de referência estão em `landing-pages/referencias-lp.md`.
+6. Desenvolva a página aqui no Claude, em HTML, CSS e JS com animações (GSAP, Lenis), seguindo `landing-pages/design.md` e cumprindo o mínimo de interatividade de `landing-pages/animacoes.md`.
 7. Revise no celular, no tablet e no desktop e publique só com o ok do usuário.
 
 **Regra fixa: toda página tem formulário no topo ou no rodapé** (de preferência nos dois).
@@ -177,8 +177,12 @@ padroes/
 referencias/
   _modelo-perfil.md
   perfis/                     ← um arquivo por perfil de referência
+.claude/commands/
+  lp.md                       ← comando /lp (landing page)
+  post.md                     ← comando /post (post e carrossel)
 landing-pages/
   GUIA.md                     ← fluxo completo para criar landing pages
+  referencias-lp.md           ← estilos de landing page de referência
   design.md                   ← grid, alinhamento, tipografia, cor e design criativo
   animacoes.md                ← animações e efeitos com código pronto
 modelos/
