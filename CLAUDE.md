@@ -20,3 +20,5 @@ Ao abrir aqui no Claude Code:
 8. Atalhos: `/post` começa um post ou carrossel e `/lp` começa uma landing page (arquivos em `.claude/commands/`).
 
 Seja direto e sem enrolação.
+
+- Reels e vídeos de anúncio: `padroes/video-reels.md` e o kit `video/` (voz e trilha pelo ElevenLabs).

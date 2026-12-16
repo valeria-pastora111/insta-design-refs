@@ -33,3 +33,8 @@
 
 ## Não pode
 [Assuntos, promessas ou palavras proibidas]
+
+## Vídeo (Reels)
+- Voz do ElevenLabs: (nome e id, definida uma vez por marca)
+- Clima da trilha: (prompt curto da música instrumental)
+- Oferta de entrada atual: (confirmada pelo usuário)

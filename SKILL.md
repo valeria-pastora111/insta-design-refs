@@ -175,6 +175,16 @@ Se o aprendizado vale para qualquer marca, vai no `aprendizados.md` do repositó
 
 Não precisa pedir licença para registrar. Avise numa linha só ("anotei: capa sem fundo vazio").
 
+## 8. Reels e vídeos de anúncio
+
+Quando o usuário pedir Reels, vídeo, motion ou anúncio em vídeo, siga `padroes/video-reels.md` (método completo) e use o kit em `video/` (motor em HTML, gravador, medidor de pausas, mixador e efeitos). Em resumo:
+
+1. Roteiro de 30 a 45 s em `modelos/roteiro-reels.md`: gancho, dor, solução, como funciona, prova real, oferta + CTA.
+2. **Voz e trilha sempre pelo ElevenLabs** (uma fala por chamada, voz fixa da marca anotada em `marca.md`; trilha instrumental própria). Avise o gasto de créditos antes. Nunca use a voz do Mac e nunca peça chave de API.
+3. Imagens reais (Pexels, capas do perfil, mascote). Monte só o `projeto.js` a partir de `video/motor/`.
+4. `node video/gravar.js <pasta> --teste …` para conferir, depois gravar tudo e `python3 video/mixar.py …`.
+5. Entregue o MP4 com `SendUserFile`, diga o que não foi conferido e registre no histórico. **Não poste Reels nem suba anúncio sem o sim claro do usuário.**
+
 ## Regras de escrita
 
 - Português do Brasil, conversacional e humano, sem cara de texto de IA
@@ -194,12 +204,14 @@ padroes/
   arte-de-designer.md         ← checklist para a arte parecer feita por designer
   mascote.md                  ← como criar e usar o mascote da marca
   cores.md  tipografia.md  layouts.md  copy-e-tom.md  elementos-visuais.md
+  video-reels.md              ← método de Reels com voz do ElevenLabs, trilha, motion e mixagem
 referencias/
   _modelo-perfil.md
   perfis/                     ← um arquivo por perfil de referência
 .claude/commands/
   lp.md                       ← comando /lp (landing page)
   post.md                     ← comando /post (post e carrossel)
+video/                        ← kit de Reels: motor/ (HTML), gravar.js, tempos.js, mixar.py, sfx/
 landing-pages/
   GUIA.md                     ← fluxo completo para criar landing pages
   referencias-lp.md           ← estilos de landing page de referência

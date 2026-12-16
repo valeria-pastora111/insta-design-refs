@@ -72,3 +72,5 @@ cd ~/.claude/skills/insta-design-refs && git pull
 ## Onde ficam os dados da sua marca
 
 Nada da sua marca vai para este repositório. Logo, histórico, ideias e artes ficam em `~/Desktop/<nome-da-marca>/` no seu computador.
+
+- Reels e vídeos de anúncio: `padroes/video-reels.md` e o kit `video/` (voz e trilha pelo ElevenLabs).

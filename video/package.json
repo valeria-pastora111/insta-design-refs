@@ -1,0 +1,6 @@
+{
+  "name": "video-reels",
+  "version": "1.0.0",
+  "description": "Gravador de Reels em HTML (puppeteer-core + Chrome + ffmpeg)",
+  "dependencies": { "puppeteer-core": "^26.2.0" }
+}

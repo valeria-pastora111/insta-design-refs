@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Fontes: troque pelo par da marca (Google Fonts) e ajuste marca.fonteTitulo/fonteSerif/fonteMao no projeto.js -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Instrument+Serif:ital@1&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#0B0B0C;--creme:#FAF6F1;--cor:#E5157F;--destaque:#FFC83D;--f-titulo:'Outfit',sans-serif;--f-serif:'Instrument Serif',serif;--f-mao:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--preto);font-family:var(--f-titulo)}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:transform}
+.fundo-preto{background:var(--preto);color:#fff}.fundo-creme{background:var(--creme);color:var(--preto)}
+.fundo-cor{background:var(--cor);color:#fff}.fundo-destaque{background:var(--destaque);color:var(--preto)}
+.a{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;line-height:1.05}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400}
+.hand{font-family:var(--f-mao);font-weight:700}
+.pk{color:var(--cor)}.hn{color:var(--destaque)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 3px,transparent 3px);background-size:60px 60px}
+.fundo-creme .dots{background-image:radial-gradient(rgba(11,11,12,.07) 3px,transparent 3px)}
+.bgimg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
+.fundo-creme .bgimg{mix-blend-mode:multiply}
+.logo{position:absolute;left:70px;top:140px;height:58px;z-index:6}
+.logotxt{position:absolute;left:70px;top:140px;font-size:46px;font-weight:900;z-index:6}
+.stamp{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.stamp span{display:inline-block;color:#fff;font-size:92px;font-weight:900;letter-spacing:5px;padding:8px 54px 14px;border-radius:26px;border:6px solid #fff;box-shadow:0 12px 0 var(--preto)}
+.card{position:absolute;left:90px;width:900px;height:190px;border-radius:36px;background:#fff;color:var(--preto);border:5px solid var(--preto);box-shadow:0 12px 0 var(--preto);display:flex;align-items:center;padding:0 40px;opacity:0}
+.card .num{width:110px;height:110px;display:flex;align-items:center;justify-content:center;font-size:88px;font-weight:900;color:var(--cor);margin-right:30px}
+.card .tx b{display:block;font-size:64px;font-weight:800;line-height:1}
+.card .tx i{display:block;font-size:36px;font-weight:500;font-style:normal;margin-top:8px;opacity:.75}
+.pill{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--preto);color:#fff;font-size:110px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;border:6px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.img{position:absolute;opacity:0;object-fit:cover;box-shadow:0 14px 0 var(--preto)}
+.btn{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.btn span{display:inline-block;background:var(--preto);color:#fff;font-size:64px;font-weight:800;border-radius:90px;padding:26px 70px 32px;border:6px solid var(--destaque);box-shadow:0 12px 0 rgba(0,0,0,.3)}
+.phone{position:absolute;border-radius:64px;background:#141416;border:10px solid #f2f2f2;box-shadow:0 20px 0 var(--cor);opacity:0;overflow:hidden}
+.phone .hd{position:absolute;left:0;right:0;top:22px;text-align:center;color:#fff;font-weight:800;font-size:34px}
+.phone .g{position:absolute;left:18px;right:18px;top:86px;display:grid;gap:10px}
+.phone .g img{width:100%;border-radius:8px;opacity:0;display:block}
+#grain{position:absolute;inset:-40px;background:url(assets/noise.png);opacity:.085;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.2) 100%);pointer-events:none;z-index:51}
+#tr{position:absolute;inset:0;z-index:40;opacity:0;pointer-events:none}
+#mascote{position:absolute;border-radius:50%;background:#fff;border:7px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.85),0 0 0 4px var(--preto);z-index:30;overflow:hidden;opacity:0}
+#mascote img{position:absolute;left:-10px;top:-6px;width:110%;height:110%;object-fit:cover;opacity:0}
+#cap{position:absolute;left:60px;width:960px;text-align:center;z-index:35;line-height:1.12}
+#cap .chip{display:inline-block;background:rgba(11,11,12,.9);border-radius:34px;padding:16px 34px 20px;box-shadow:0 8px 0 var(--cor)}
+#cap span{font-weight:800;font-size:68px;color:#fff;display:inline-block;margin:0 8px;letter-spacing:-.5px}
+#cap span.on{color:var(--destaque);transform:scale(1.07)}
+</style></head><body>
+<div id="stage"></div>
+<div id="tr"></div><div id="mascote"></div><div id="cap"></div><div id="grain"></div><div id="vig"></div>
+<script src="projeto.js"></script>
+<script src="motor.js"></script>
+</body></html>
